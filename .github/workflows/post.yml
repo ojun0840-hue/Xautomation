@@ -1,14 +1,9 @@
 name: Auto Post to X
 
 on:
-  # 1日5回自動実行（日本時間）
-  # 7:00, 11:00, 15:00, 19:00, 22:00 JST
+  # 毎日22:30（日本時間）に5投稿
   schedule:
-    - cron: '0 22 * * *'   # 7:00 JST
-    - cron: '0 2 * * *'    # 11:00 JST
-    - cron: '0 6 * * *'    # 15:00 JST
-    - cron: '0 10 * * *'   # 19:00 JST
-    - cron: '0 13 * * *'   # 22:00 JST
+    - cron: '30 13 * * *'   # 22:30 JST
 
   # 手動実行も可能
   workflow_dispatch:
