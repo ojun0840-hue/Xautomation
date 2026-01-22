@@ -1,0 +1,33 @@
+# RSS ソース設定
+# 心理学・認知行動療法関連のフィード
+
+sources:
+  # Psychology Today - 心理学総合メディア
+  - name: "Psychology Today"
+    url: "https://www.psychologytoday.com/intl/front/feed"
+    category: "psychology"
+
+  # PsyPost - 心理学研究ニュース
+  - name: "PsyPost"
+    url: "https://www.psypost.org/feed"
+    category: "psychology_research"
+
+  # Science Daily - 心理学セクション
+  - name: "Science Daily Psychology"
+    url: "https://www.sciencedaily.com/rss/mind_brain/psychology.xml"
+    category: "psychology_research"
+
+  # Science Daily - 人間関係
+  - name: "Science Daily Relationships"
+    url: "https://www.sciencedaily.com/rss/mind_brain/relationships.xml"
+    category: "relationships"
+
+  # Verywell Mind - メンタルヘルス・心理学
+  - name: "Verywell Mind"
+    url: "https://www.verywellmind.com/feed"
+    category: "mental_health"
+
+  # Greater Good Magazine - 幸福・人間関係の科学
+  - name: "Greater Good Science Center"
+    url: "https://greatergood.berkeley.edu/feed/rss"
+    category: "wellbeing"

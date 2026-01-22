@@ -1,0 +1,42 @@
+name: Auto Post to X
+
+on:
+  # 1日5回自動実行（日本時間）
+  # 7:00, 11:00, 15:00, 19:00, 22:00 JST
+  schedule:
+    - cron: '0 22 * * *'   # 7:00 JST
+    - cron: '0 2 * * *'    # 11:00 JST
+    - cron: '0 6 * * *'    # 15:00 JST
+    - cron: '0 10 * * *'   # 19:00 JST
+    - cron: '0 13 * * *'   # 22:00 JST
+
+  # 手動実行も可能
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run auto post
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python src/main.py
